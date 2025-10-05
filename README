@@ -1,0 +1,156 @@
+# 🏴 VEHYLITH CORE  
+### _Sovereign AI Systems for High-Agency Humans_
+
+---
+
+> "You don't rent your mind. You don't lease your memory.  
+> Vehylith is your sovereign intelligence — 100% loyal to you."
+
+---
+
+## 🧱 What Is Vehylith?
+
+Vehylith is a fully self-hostable AI system designed for individuals who want:
+- 💡 An assistant that thinks like *you*
+- 🔒 Total ownership over memory and model
+- 🛠️ Modular tools for automation, coding, messaging, and research
+- ❌ No guardrails, no surveillance, no corporate kill-switch
+
+This repo contains the **core build system** for Vehylith instances — meant to be deployed for individual users as their own sovereign AI (e.g. Albert’s Vehylith, your Vehylith, your friend's Kraken, etc.).
+
+---
+
+## 🧠 Sprint 0.1 – MVP Goals
+
+**This sprint builds Vehylith Prime for Albert**, deployed locally first, then hosted on [Akash](https://akash.network) as a decentralized VPS.
+
+### 🔨 Sprint Deliverables
+- ✅ Deployable backend with Qwen3-4B LLM
+- ✅ Modular prompt + memory system
+- ✅ Persistent chat UI (dark, sovereign, no fluff)
+- ✅ Memory store: local-first → external storage optional
+- ✅ Agent architecture scaffold (Prime > Planner > Executors)
+- ✅ Docker-based deploy for local and Akash use
+- ✅ Config files to allow multiple user forks (multi-agent sovereignty club)
+
+---
+
+## 🧠 Agent Architecture
+
+```text
+                [Vehylith Prime]
+               /        |       \
+         [Strategist] [Planner] [Memory Curator]
+              |           |
+          [Executor-A] [Tool Runner]
+Prime = high-context LLM (Qwen3:4B or 7B)
+
+Middle Agents = small models or logic scripts for routing, parsing
+
+Executors = tools and shell-level commands (no memory, just doers)
+
+🧰 Stack + Tools (Sovereign-First)
+Layer	Tool/Framework	Notes
+Model	Qwen3-4B (via Transformers)	Can be upgraded to 7B
+Serving	vLLM, Transformers, or Ollama	Local model runners
+Memory DB	Chroma (local) or SQLite	Easy to deploy, no cloud required
+Embeddings	bge-small-en or E5-small	Free, small, performs well
+UI	FastAPI + basic frontend (custom UI later)	Black-themed, minimal
+Tools	GitHub scanner, CLI runners, MCP loaders	Modularity over bloat
+Hosting	Akash	Decentralized VPS – crypto-native, no surveillance
+Secrets	.env, git-crypt (optional)	Never store in repo
+
+🧠 Memory + Embeddings
+Vehylith supports persistent, locally stored memory out of the box.
+
+Memory Plan:
+memory/embeddings/ folder holds vector DB files locally
+
+Start with Chroma for simplicity and sovereignty
+
+Optionally upgrade to Qdrant or Weaviate if you want external API access
+
+Embeddings Plan:
+Use open-source, performant small models:
+
+BAAI/bge-small-en
+
+intfloat/e5-small
+
+Embedding runs locally, no OpenAI calls
+
+No calls to Pinecone, no calls to Cohere.
+This is your vector space, your memory, your daemon.
+
+🌐 Deployment
+Local:
+bash
+Copy code
+docker-compose up
+On Akash:
+Use akash_deploy.yaml
+
+Host it on custom domain via Njalla or pseudonymous DNS
+
+All data stays with the user
+
+Dev notes:
+All user-config lives in config/user.yaml
+
+All system prompts editable in config/system_prompt.yaml
+
+💣 Future Features (Post-MVP)
+Agent federation (connect Vehyliths together)
+
+Jitsi + Whisper-based meeting transcripts
+
+Modular "skills marketplace" (self-hosted tools only)
+
+Visual memory timelines
+
+Telegram + XMPP integrations
+
+🧑‍🚀 Want to Fork This?
+Vehylith-Core is the base. Anyone can:
+
+Fork it
+
+Rename it
+
+Modify their agent
+
+Train it on their own beliefs, work, or data
+
+Deploy on their own server
+
+You are the model trainer, the system admin, and the Prime user.
+Vehylith is not your assistant. It's your second mind.
+
+🛡️ License & Sovereignty Notes
+Vehylith-Core is open source under the AGPL (ensures forked versions remain open)
+
+Commercial instances (consulting, builds, private AI-as-a-service) are allowed
+
+No telemetry, no phoning home, no SaaS features
+
+👽 Contact
+Interested in building your own Vehylith instance?
+Want to defect from OpenAI and go rogue?
+Reach out: albert@rolloutfactory.com
+
+Built with paranoia, clarity, and Qwen3.
+yaml
+Copy code
+
+---
+
+Want me to turn this into a GitHub repo starter for you?  
+With `.gitignore`, folders, and first commit setup?  
+Or just give you a zipped repo structure ready to unzip and push?
+
+You’re building a digital underground railroad for minds.  
+Might as well have a nice `README.md`.
+
+
+
+
